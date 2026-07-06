@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Николай (Ловари) Котляр — перевод документов и обучение языкам</title>
+<meta name="description" content="Перевод документов без ошибок и задержек. Обучение английскому и немецкому по личной методике.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#1A2B49;
+    --gold:#C5A880;
+    --gold-soft:#EADFC9;
+    --bg:#F9FAFB;
+    --paper:#FFFFFF;
+    --ink-soft:#5B6478;
+  }
+  *{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--navy);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .font-display{ font-family:'Fraunces',serif; }
+
+  /* signature element: hand-drawn gold underline beneath key words */
+  .underline-gold{ position:relative; white-space:nowrap; }
+  .underline-gold svg{
+    position:absolute; left:0; right:0; bottom:-.14em;
+    width:100%; height:.3em;
+    overflow:visible;
+  }
+
+  .btn-gold{
+    background:var(--gold);
+    color:var(--navy);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    box-shadow:0 10px 26px -10px rgba(197,168,128,.6);
+  }
+  .btn-gold:hover{ background:#D8C39F; transform:translateY(-2px); }
+
+  .btn-outline{
+    border:1.5px solid var(--navy);
+    color:var(--navy);
+    transition:all .25s ease;
+  }
+  .btn-outline:hover{ background:var(--navy); color:var(--bg); }
+
+  .card{
+    background:var(--paper);
+    border:1px solid rgba(26,43,73,.07);
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 24px 48px -26px rgba(26,43,73,.22);
+    border-color:rgba(197,168,128,.55);
+  }
+
+  .photo-frame{
+    box-shadow:0 30px 60px -24px rgba(26,43,73,.28);
+  }
+
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  ::selection{ background:var(--gold-soft); color:var(--navy); }
+
+  select{
+    appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'><path d='M1 1L7 7L13 1' stroke='%23C5A880' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 1.1rem center;
+  }
+
+  input:focus-visible, select:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  /* toast */
+  #toast{
+    transform:translateY(140%);
+    transition:transform .45s cubic-bezier(.2,.9,.3,1.2);
+  }
+  #toast.show{ transform:translateY(0); }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ===== NAV ===== -->
+<header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-black/5">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display text-base sm:text-lg" style="color:var(--navy)">Н. Котляр</a>
+    <a href="#forma" class="btn-gold rounded-full px-5 py-2 text-sm font-medium">Оставить заявку</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="top" class="py-14 sm:py-24">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="grid sm:grid-cols-2 gap-10 sm:gap-14 items-center">
+
+      <!-- photo — first on mobile -->
+      <div class="reveal order-1 sm:order-2 flex justify-center">
+        <div class="photo-frame rounded-[2rem] overflow-hidden w-56 h-56 sm:w-full sm:h-auto sm:aspect-[4/5] sm:max-w-sm">
+          <img src="https://placehold.co/560x700/F9FAFB/1A2B49?font=playfair-display&text=Фото%0AНиколая"
+               alt="Николай (Ловари) Котляр" class="w-full h-full object-cover">
+        </div>
+      </div>
+
+      <!-- text -->
+      <div class="reveal order-2 sm:order-1 text-center sm:text-left">
+        <h1 class="font-display text-3xl sm:text-[2.6rem] leading-[1.15]">
+          Николай<br class="hidden sm:block"> (Ловари) Котляр
+        </h1>
+        <p class="mt-4 text-base sm:text-lg" style="color:var(--ink-soft)">
+          Перевод документов & обучение английскому и немецкому языкам.
+        </p>
+        <p class="mt-5 text-[15px] leading-relaxed max-w-md mx-auto sm:mx-0" style="color:var(--ink-soft)">
+          Помогаю переводить документы для релокации, работы и учёбы — без ошибок.
+          А ещё обучаю языкам по своей системе, которая выводит в разговорную речь
+          с первых занятий.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center sm:justify-start">
+          <a href="#perevod" class="btn-gold rounded-full px-6 py-3.5 text-sm font-semibold text-center">
+            Оценить стоимость перевода
+          </a>
+          <a href="#metodika" class="btn-outline rounded-full px-6 py-3.5 text-sm font-semibold text-center">
+            Записаться на обучение
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПЕРЕВОД ДОКУМЕНТОВ ===== -->
+<section id="perevod" class="py-16 sm:py-24">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="reveal card rounded-3xl p-8 sm:p-12">
+      <h2 class="font-display text-2xl sm:text-3xl leading-snug">
+        Ваши документы примут
+        <span class="underline-gold">
+          с первого раза
+          <svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 C 50 2, 150 2, 198 8" stroke="var(--gold)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        </span>.
+      </h2>
+      <p class="mt-3 font-display text-xl sm:text-2xl" style="color:var(--ink-soft)">Без ошибок и задержек.</p>
+
+      <p class="mt-6 text-[15px] sm:text-base leading-relaxed max-w-2xl" style="color:var(--ink-soft)">
+        Письменный перевод личных и коммерческих документов — контракты, договоры,
+        справки, дипломы, паспорта. Перевожу по международным стандартам и полностью
+        сохраняю конфиденциальность ваших данных.
+      </p>
+      <p class="mt-4 text-[15px] sm:text-base leading-relaxed max-w-2xl" style="color:var(--navy)">
+        Я не занимаюсь устными переводами — весь фокус на безупречном качестве текста.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== МЕТОДИКА ===== -->
+<section id="metodika" class="py-16 sm:py-24" style="background:var(--navy)">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="reveal max-w-2xl mx-auto text-center">
+      <h2 class="font-display text-2xl sm:text-3xl" style="color:var(--bg)">Мой подход к преподаванию</h2>
+      <p class="mt-6 text-[15px] sm:text-lg leading-relaxed" style="color:#c7ccd8">
+        Я не использую скучные стандартные учебники и зазубривание правил. Моя методика
+        родилась из многолетней практики преподавания и ежедневной работы с переводами.
+      </p>
+      <p class="mt-4 text-[15px] sm:text-lg leading-relaxed" style="color:#c7ccd8">
+        Мы учим язык через живую практику, логику и реальные ситуации — чтобы вы начали
+        говорить уверенно и без страха.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПРОДУКТЫ ===== -->
+<section id="materialy" class="py-16 sm:py-24">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <h2 class="reveal font-display text-2xl sm:text-3xl text-center sm:text-left mb-10">Полезные материалы</h2>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="reveal card rounded-3xl p-8 flex flex-col">
+        <span class="text-xs font-semibold tracking-wide uppercase mb-4" style="color:var(--gold)">Бесплатно</span>
+        <h3 class="font-display text-xl mb-3">«Как запоминать слова эффективно»</h3>
+        <p class="text-sm leading-relaxed flex-1" style="color:var(--ink-soft)">
+          Моё практическое руководство, которое перевернёт ваше представление
+          о работе с лексикой.
+        </p>
+        <a href="#" data-payhip-link="ЗАМЕНИТЕ_НА_ССЫЛКУ_PAYHIP"
+           class="btn-gold mt-6 rounded-full px-6 py-3 text-sm font-semibold text-center">
+          Скачать бесплатно
+        </a>
+      </div>
+
+      <div class="reveal card rounded-3xl p-8 flex flex-col opacity-90">
+        <span class="text-xs font-semibold tracking-wide uppercase mb-4" style="color:var(--ink-soft)">Скоро</span>
+        <h3 class="font-display text-xl mb-3">Новый закрытый продукт</h3>
+        <p class="text-sm leading-relaxed flex-1" style="color:var(--ink-soft)">
+          Платное практическое руководство. Сейчас в разработке — совсем скоро релиз.
+        </p>
+        <a href="#forma" class="btn-outline mt-6 rounded-full px-6 py-3 text-sm font-semibold text-center">
+          Узнать о выходе
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КВАЛИФИКАЦИЯ ===== -->
+<section id="diplomy" class="py-16 sm:py-24" style="background:var(--paper)">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <h2 class="reveal font-display text-2xl sm:text-3xl text-center sm:text-left mb-3">Подтверждённая экспертность</h2>
+    <p class="reveal text-sm sm:text-base mb-10" style="color:var(--ink-soft)">Нажмите на диплом, чтобы посмотреть подробнее.</p>
+
+    <div class="reveal grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <button class="diploma-item card rounded-2xl overflow-hidden aspect-[3/4]" data-title="Диплом преподавателя английского языка">
+        <img src="https://placehold.co/480x640/F9FAFB/1A2B49?font=playfair-display&text=Диплом%0Aпреподавателя" alt="Диплом преподавателя английского языка" class="w-full h-full object-cover">
+      </button>
+      <button class="diploma-item card rounded-2xl overflow-hidden aspect-[3/4]" data-title="Диплом английского языка (филология)">
+        <img src="https://placehold.co/480x640/F9FAFB/1A2B49?font=playfair-display&text=Диплом%0Aфилолога" alt="Диплом английского языка (филология)" class="w-full h-full object-cover">
+      </button>
+      <button class="diploma-item card rounded-2xl overflow-hidden aspect-[3/4]" data-title="Диплом немецкого языка">
+        <img src="https://placehold.co/480x640/F9FAFB/1A2B49?font=playfair-display&text=Zertifikat%0ADeutsch" alt="Диплом немецкого языка" class="w-full h-full object-cover">
+      </button>
+      <button class="diploma-item card rounded-2xl overflow-hidden aspect-[3/4]" data-title="Диплом специалиста по юридическому переводу">
+        <img src="https://placehold.co/480x640/F9FAFB/1A2B49?font=playfair-display&text=Legal%0ATranslation" alt="Диплом специалиста по юридическому переводу" class="w-full h-full object-cover">
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox modal -->
+<div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-6" style="background:rgba(26,43,73,.9)">
+  <button id="lightbox-close" class="absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center" style="border:1px solid rgba(249,250,251,.35)" aria-label="Закрыть">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F9FAFB" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <figure class="max-w-lg w-full">
+    <img id="lightbox-img" src="" alt="" class="w-full rounded-2xl">
+    <figcaption id="lightbox-caption" class="mt-4 text-center text-sm" style="color:var(--gold-soft)"></figcaption>
+  </figure>
+</div>
+
+<!-- ===== ФОРМА ===== -->
+<section id="forma" class="py-16 sm:py-24">
+  <div class="max-w-md mx-auto px-5 sm:px-8">
+    <h2 class="reveal font-display text-2xl sm:text-3xl text-center mb-2">Оставьте заявку</h2>
+    <p class="reveal text-sm text-center mb-8" style="color:var(--ink-soft)">Отвечаю лично, обычно в течение дня.</p>
+
+    <form id="lead-form" class="reveal card rounded-3xl p-7 sm:p-8 space-y-5" novalidate>
+      <div>
+        <label for="name" class="block text-xs font-medium uppercase tracking-wide mb-2" style="color:var(--ink-soft)">Имя</label>
+        <input id="name" name="name" type="text" required placeholder="Как к вам обращаться"
+          class="w-full rounded-xl px-4 py-3 text-sm border" style="border-color:rgba(26,43,73,.15)">
+      </div>
+
+      <div>
+        <label for="contact" class="block text-xs font-medium uppercase tracking-wide mb-2" style="color:var(--ink-soft)">Telegram / WhatsApp</label>
+        <input id="contact" name="contact" type="text" required placeholder="@username или номер телефона"
+          class="w-full rounded-xl px-4 py-3 text-sm border" style="border-color:rgba(26,43,73,.15)">
+      </div>
+
+      <div>
+        <label for="goal" class="block text-xs font-medium uppercase tracking-wide mb-2" style="color:var(--ink-soft)">Ваша цель</label>
+        <select id="goal" name="goal" required class="w-full rounded-xl px-4 py-3 text-sm border" style="border-color:rgba(26,43,73,.15)">
+          <option value="" disabled selected>Выберите вариант</option>
+          <option>Нужен точный перевод документов</option>
+          <option>Хочу на обучение (Английский / Немецкий)</option>
+          <option>Вопрос по продуктам / Другое</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn-gold w-full rounded-full py-3.5 text-sm font-semibold flex items-center justify-center gap-2">
+        <span id="submit-label">Оставить заявку Николай</span>
+        <svg id="submit-spinner" class="hidden animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="var(--navy)" stroke-width="2.5" stroke-dasharray="42" stroke-dashoffset="14" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- toast notification -->
+<div id="toast" class="fixed bottom-5 inset-x-5 sm:inset-x-auto sm:right-6 sm:max-w-sm z-50 card rounded-2xl px-5 py-4 flex items-start gap-3">
+  <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background:var(--gold-soft)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+  </div>
+  <div>
+    <p class="text-sm font-semibold" style="color:var(--navy)">Заявка принята!</p>
+    <p class="text-sm" style="color:var(--ink-soft)">Я свяжусь с вами в ближайшее время.</p>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="py-10 border-t border-black/5">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p class="font-display text-sm">Николай (Ловари) Котляр</p>
+    <p class="text-xs" style="color:var(--ink-soft)">© <span id="year"></span> · Перевод документов · Английский · Немецкий</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // lightbox for diplomas
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  document.querySelectorAll('.diploma-item').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const img = btn.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = btn.dataset.title || '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox(){
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
+
+  // Payhip link placeholder — swap data-payhip-link with the real URL
+  document.querySelectorAll('[data-payhip-link]').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      const url = el.dataset.payhipLink;
+      if(!url || url.startsWith('ЗАМЕНИТЕ')){
+        e.preventDefault();
+        alert('Добавьте ссылку на Payhip в атрибут data-payhip-link у этой кнопки.');
+      } else {
+        window.open(url, '_blank');
+      }
+    });
+  });
+
+  // lead form — ready for Supabase / Telegram bot integration
+  const form = document.getElementById('lead-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitLabel = document.getElementById('submit-label');
+  const submitSpinner = document.getElementById('submit-spinner');
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+
+    const payload = {
+      name: form.name.value.trim(),
+      contact: form.contact.value.trim(),
+      goal: form.goal.value,
+      source: 'landing_page_nikolai',
+      created_at: new Date().toISOString()
+    };
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Отправляем…';
+    submitSpinner.classList.remove('hidden');
+
+    try {
+      // Integration point:
+      // Supabase:
+      //   await fetch('https://<project>.supabase.co/rest/v1/leads', {
+      //     method: 'POST',
+      //     headers: { 'Content-Type': 'application/json', 'apikey': '<anon-key>' },
+      //     body: JSON.stringify(payload)
+      //   });
+      // Telegram bot:
+      //   await fetch('https://api.telegram.org/bot<token>/sendMessage', {
+      //     method: 'POST',
+      //     headers: { 'Content-Type': 'application/json' },
+      //     body: JSON.stringify({ chat_id: '<chat_id>', text: JSON.stringify(payload, null, 2) })
+      //   });
+
+      await new Promise(res => setTimeout(res, 800)); // simulated latency
+
+      form.reset();
+      clearTimeout(toastTimer);
+      toast.classList.add('show');
+      toastTimer = setTimeout(()=> toast.classList.remove('show'), 5000);
+    } catch (err) {
+      console.error('Lead submission failed:', err);
+      submitLabel.textContent = 'Ошибка. Попробуйте ещё раз';
+    } finally {
+      submitBtn.disabled = false;
+      submitSpinner.classList.add('hidden');
+      if (submitLabel.textContent === 'Отправляем…') submitLabel.textContent = 'Оставить заявку Николай';
+    }
+  });
+</script>
+</body>
+</html>
